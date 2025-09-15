@@ -1,0 +1,48 @@
+.app-container {
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+  padding: 2rem;
+}
+
+.add-task-form input[type='text'] {
+  margin-right: 0.5rem;
+  padding: 0.4rem;
+}
+
+.add-task-form label {
+  margin-left: 0.5rem;
+}
+
+.add-task-form button {
+  margin-left: 1rem;
+  padding: 0.4rem 1rem;
+}
+
+.tasks-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 2rem;
+}
+
+.task-item {
+  padding: 1rem;
+  border: 1px solid #ccc;
+  margin-bottom: 1rem;
+  border-radius: 4px;
+}
+
+.task-item.completed {
+  background-color: #e0ffe0;
+  text-decoration: line-through;
+  color: #555;
+}
+
+.delete-btn {
+  margin-left: 1rem;
+  color: white;
+  background-color: red;
+  border: none;
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
