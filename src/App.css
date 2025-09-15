@@ -34,7 +34,7 @@
 
 .task-item.completed {
   background-color: #e0ffe0;
-  text-decoration: line-through;
+  /* text-decoration: line-through; */
   color: #555;
 }
 
@@ -45,4 +45,137 @@
   border: none;
   padding: 0.3rem 0.7rem;
   cursor: pointer;
+}
+
+.completed-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 6px;
+  background: #28a745;
+  color: #fff;
+  font-size: 0.85em;
+  border-radius: 3px;
+}
+
+
+.task-item {
+  border: 1px solid #ddd;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.task-item > div {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.completed-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 8px;
+  background-color: #28a745;
+  color: white;
+  font-weight: 600;
+  border-radius: 12px;
+  font-size: 0.85rem;
+}
+
+.task-item input[type="text"] {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.task-item input[type="checkbox"] {
+  margin-left: 0.5rem;
+  transform: scale(1.2);
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.task-item label {
+  font-size: 1rem;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+.task-item button {
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  margin-right: 0.6rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.task-item button:hover:not(:disabled) {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.task-item button:disabled,
+.task-item button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.task-item button.delete-btn {
+  background-color: #dc3545;
+  color: white;
+  border-color: #dc3545;
+}
+
+.task-item button.delete-btn:hover {
+  background-color: #b02a37;
+  border-color: #b02a37;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1.5rem 0;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pagination-btn {
+  background-color: #f0f0f0;
+  border: 1px solid #ccc;
+  color: #333;
+  padding: 0.5rem 0.9rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  min-width: 38px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.pagination-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.pagination-btn.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+  font-weight: bold;
 }

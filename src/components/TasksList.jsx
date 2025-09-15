@@ -14,13 +14,14 @@ function TaskItem({ task, onDelete, onUpdate }) {
   const [isEditing, setIsEditing] = useState(false);
   const [title, setTitle] = useState(task.title);
   const [description, setDescription] = useState(task.description);
+  const [completed, setCompleted] = useState(task.completed);
 
   const saveChanges = () => {
     if (!title.trim()) {
       alert('Title cannot be empty.');
       return;
     }
-    onUpdate(task.id, { title, description });
+    onUpdate(task.id, { title, description, completed });
     setIsEditing(false);
   };
 
@@ -34,34 +35,37 @@ function TaskItem({ task, onDelete, onUpdate }) {
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Title"
             required
-            disabled={task.completed} // Optional: disable input if completed
           />
           <input
             type="text"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Description"
-            disabled={task.completed} // Optional: disable input if completed
           />
-          <button onClick={saveChanges} disabled={task.completed}>Save</button>
-          <button onClick={() => setIsEditing(false)}>Cancel</button>
+          <label>
+            Completed
+            <input
+              type="checkbox"
+              checked={completed}
+              onChange={(e) => setCompleted(e.target.checked)}
+            />
+          </label>
+          <button onClick={saveChanges}>Save</button>
+          <button onClick={() => {
+            setIsEditing(false);
+            setTitle(task.title);
+            setDescription(task.description);
+            setCompleted(task.completed);
+          }}>Cancel</button>
         </>
       ) : (
         <>
           <div>
             <strong>{task.id}. {task.title}</strong>
+            {task.completed && <span className="completed-tag">Completed</span>}
           </div>
           <div>{task.description}</div>
           <div>
-            <label>
-              Completed:
-              <input
-                type="checkbox"
-                checked={task.completed}
-                onChange={() => onUpdate(task.id, { completed: !task.completed })}
-              />
-            </label>
-            {/* Disable Edit button if task is completed */}
             <button
               onClick={() => setIsEditing(true)}
               disabled={task.completed}
